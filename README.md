@@ -8,9 +8,15 @@
 PC installed with SCILAB. 
 
 # PROGRAM: 
+audio_file_path = '/content/prajesh.wav' r = sr.Recognizer()
+
+Load the audio file
+with sr.AudioFile(audio_file_path) as source: print("Reading audio file...") audio = r.record(source) # read the entire audio file print("Attempting to recognize speech...") try: text = r.recognize_google(audio) print("Recognized Text:") print(text) except sr.UnknownValueError: print("Google Speech Recognition could not understand audio") except sr.RequestError as e: print(f"Could not request results from Google Speech Recognition service; {e}")
 
 
 # OUTPUT: 
+<img width="1280" height="685" alt="image" src="https://github.com/user-attachments/assets/814e9c5f-7715-4f41-81eb-88676dcd59f2" />
+
 
 
 # RESULT: 
